@@ -1,0 +1,190 @@
+# IonBreeders version 1.0
+IonTorrentのTorrentSuite上で動作するジェノタイピングとゲノム選抜のためのプラグインです。
+
+# 1. インストールの仕方
+
+## プラグインのダウンロード
+ 
+IonBreedersは3つのプラグインからできています。このプラグインは圧縮ファイル(zip形式)で、Githubの最新のCodeページからダウンロードすることができます。
+
+ダンロードに必要なファイル名それぞれ、IonBreeders_ABH.zip、 IonBreeders_Imputation.zip、 IonBreeders_GenomicSelection.zipの３つです。
+
+
+## インストール
+
+ダウンロードしたzipファイルを指定することで、Torrentブラウザのプラグインページからインストールすることができます。
+
+Torrentブラウザからプラグインを自動でインストールするステップを以下に示します。
+
+
+1.	Torrent Browserの右上にある歯車をクリックしてください
+
+![1](https://user-images.githubusercontent.com/40309394/54818632-14aee380-4cdd-11e9-845c-7c7d8ac95a1f.png)
+  
+2.	Pluginタブの中にある **`Install or Upgrade Plugin`** ボタンをクリックしてください
+
+![2](https://user-images.githubusercontent.com/40309394/54819228-8fc4c980-4cde-11e9-92ba-1d4b64e70e64.png) 
+
+3.	 **`Install or Upgrade Plugin`** タブ内のSelect Fileをクリックしてダウンロードしたzipファイルを指定し **`Upload and Install`**をクリックしてください。
+ 
+![3](https://user-images.githubusercontent.com/40309394/54819317-e29e8100-4cde-11e9-91a8-3873b1263a93.png)
+
+
+
+# 2. プラグインマニュアル
+
+## 2.1 ABH プラグイン
+
+### 2-1-1 機能
+
+(1) 指定したサンプルの遺伝子型を出力します。1ランのシーケンス結果からサンプルを選ぶことが可能です。
+
+(2) 両親の遺伝子型を入力することで、父親由来のホモ型 (A), 母親由来のホモ型 (B), ヘテロ型 (H),　欠測もしくはリードが無いもしくはリード数不足 (-)として結果を出力することができます.
+
+(3) 参照配列の遺伝子型との違いを、参照配列のホモ型 (A),　多型のホモ型 (B), ヘテロ型 (H), 欠測もしくはリードが無いもしくはリード数不足 (-)として結果を出力することができます.
+
+(4) 遺伝子型ファイルのフォーマット変換: 以下の種類の形式に対応しています。
+
+1. バーコードとサンプル名の対応(Excelで開くことができます）
+
+2. マーカー名が行、サンプル名が列のcsvファイルを出力します。(Excelで開くことができます）
+
+3. マーカー名が列、サンプル名が行のcsvファイルを出力します。(Excelで開くことができます）
+
+4. R/qtlで読み込むことのできる形式のcsvファイルを出力します。 (両親の遺伝子型情報が与えられた場合のみ出力されます)
+
+
+### 2-1-2 入力ファイル
+以下に示すように、タブ区切りのテキスト形式で遺伝子型情報(マーカー情報)を準備してください。遺伝子型情報の多型は、多型検出プラグイン(VariantCallerプラグイン)で使用したHotSpotファイル(.vcf)に指定された多型情報（染色体番号および位置情報）と一致している必要があります。
+
+染色体もしくはScaffold番号、物理位置、任意のマーカー名、リファレンスの塩基、母親もしくは父親の塩基配列をタブ区切りで以下のように作成します。
+
+＊母親および父親で指定するマーカーは、Hotspotファイルで指定されたマーカーである必要があります。
+
+![genotype_mother](https://user-images.githubusercontent.com/40309394/54862344-d406a700-4d7c-11e9-9f5a-72aaae15a94b.png) 母親の遺伝子型ファイルの例 (mother_input.txt)
+
+![genotype_father](https://user-images.githubusercontent.com/40309394/54862345-d6690100-4d7c-11e9-9f32-83b076fd7dd9.png) 父親の遺伝子型ファイルの例 (father_input.txt)
+
+VariantCallerプラグインで指定するHotspotファイルは、染色体もしくはScaffold番号、物理位置、任意のマーカー名、リファレンスの塩基、変異型の塩基をタブ区切りで以下のように作成します。同じポジションに複数の変異がある場合（多塩基置換:MNP)は、マーカー名が重複しないように複数の行に分けて多型を記載してください。
+
+![hotspot_example](https://user-images.githubusercontent.com/40309394/54862343-d10bb680-4d7c-11e9-95ab-408985079718.png)
+VariantCallerプラグインで指定したHospotファイルの例 (Hotspot.vcf)
+
+
+
+
+
+### 2-1-3 IonBreeders ABHプラグインの実行
+
+(1) あらかじめVairantCallerプラグインを用いて、ターゲットとなる多型サイト（HotSpotで指定）の多型解析を実行します。
+
+(2) VariantCallerプラグインの実行が完了したら、解析結果に表示されるシリアル番号を記録してください.
+
+　　　　　![5](https://user-images.githubusercontent.com/40309394/54862394-660eaf80-4d7d-11e9-837d-cdcaae078024.png)
+ 
+(3)  Torrentブラウザの上部にある`Select Plugins To Run` ボタンをクリックしてください。
+
+　　　　![6](https://user-images.githubusercontent.com/40309394/54862396-68710980-4d7d-11e9-8b1c-60a429933818.png)
+
+(4) プラグインのリストから `IonBreeders_ABH`を選んでクリックしてください。
+
+![image](https://user-images.githubusercontent.com/40309394/54862504-6f991700-4d7f-11e9-9eb3-f1562a19bcc6.png)
+
+(5) 解析画面から以下の項目を設定してください
+
+`Samples`:VariantCaller(シリアル番号により指定した結果)で解析したサンプル名とバーコード名が表示されます。
+
+`Selected`: 遺伝子型を出力したいサンプルをSamplesから選び`add sample`ボタンをクリックすることで指定します。
+
+`VariantCaller ID`: 遺伝子型を出力したいVariantCallerプラグインによる多型解析結果のシリアル番号を入力します。シリアル番号については(2)を参照のこと。
+
+`No parent genotype available`: 両親の遺伝子型の情報が無い場合や、参照配列との比較を目的とする場合に指定することで、参照配列を元に遺伝子型を出力します。
+
+`Select father genotype file`: 父親の遺伝子型ファイルを指定します。
+
+`Select mother genotype file`: 母親の遺伝子型ファイルを指定します。
+
+`Output file name prefix`: 出力するファイルの名前を指定します。
+
+
+
+(6) 出力ファイルの内容
+実行が完了すると、以下の項目が画面に出力されます。
+
+* ABH形式による出力
+
+![7](https://user-images.githubusercontent.com/40309394/54862520-a8d18700-4d7f-11e9-877e-2e395f9d8e12.png)
+
+`list of barcode/sample used` : バーコードとサンプル名の対応(Excelで開くことができます）
+
+`ABH (markers in rows/samples in columns)`: マーカー名が行、サンプル名が列のcsvファイルを出力します。(Excelで開くことができます）
+
+`ABH (markers in columns/samples in rows)`: マーカー名が列、サンプル名が行のcsvファイルを出力します。(Excelで開くことができます）
+ 
+![image](https://user-images.githubusercontent.com/40309394/54862533-e9c99b80-4d7f-11e9-926e-8f196be97898.png)
+
+`ABH (R/qtl)`: R/qtlの入力形式のcsvファイルを出力します。 (両親の遺伝子型情報が与えられた場合のABH出力時のみ出力されます)
+
+![image](https://user-images.githubusercontent.com/40309394/54862544-082f9700-4d80-11e9-9b20-6c7026f80093.png)
+
+サンプル名は元のサンプル名の固有の数値部分のみで出力されます。　
+
+
+
+* 参照配列を元にした出力
+ 
+![8](https://user-images.githubusercontent.com/40309394/54862569-36ad7200-4d80-11e9-9937-86d75bb0e417.png)
+
+`list of barcode/sample used` : バーコードとサンプル名の対応(Excelで開くことができます）
+
+`ABH (markers in rows/samples in columns)`: マーカー名が行、サンプル名が列のcsvファイルを出力します。(Excelで開くことができます）
+
+`ABH (markers in columns/samples in rows)`: マーカー名が列、サンプル名が行のcsvファイルを出力します。(Excelで開くことができます）
+
+![image](https://user-images.githubusercontent.com/40309394/54862581-580e5e00-4d80-11e9-9360-fbd3faac9610.png)
+
+遺伝子型が参照配列と同じでホモ型 (Absent), ホモ多型(Homozygous), ヘテロ型(Heterozygous), and 欠失 (Nocall)として出力されます。
+
+多数の同じサイトに複数の多型が存在する場合 一つ目の多型型のホモ型である場合：Homozygous_1、二つ目の多型型のホモ型である場合： Homozygous_2. 多型１と多型２のヘテロ型である場合：Mixed_1_2　として表示されます。
+＊本当に複数の多型が存在している場合だけでなく、多型の判定が難しいサイトでよく見られるため、多型の判断が難しいサイトについてはIGVによる目視チェックをおすすめします。
+
+NoCall_0 はそのサイトにリードがマップされていないことを示しています。
+
+NoCall_X はX本のリードがマップされていますが、多型が検出されていないことを示しています。多型検出のパラメーターで多型検出に必要なリード数を10とした場合。10未満のリード数では多型は検出されません。また多型検出が難しい場合（ホモポリマーなど）はリード数が十分あってもNoCallになる場合があります。
+ 
+
+
+# バージョン情報
+Version 1.0
+
+
+# 問い合わせ先
+小木曽映里　博士(理学)  
+
+demeter@affrc.go.jp 
+
+305-8518 茨城県つくば市観音台2-1-2 
+
+農業・食品産業技術総合研究機構次世代作物開発研究センター
+
+
+
+# 使用許諾
+IonBreedersソフトウェアの利用は、非商用に限ります。
+1. 研究目的での使用は無料で利用可能です。
+2. IonBreedersの著作権は国立研究開発法人農業・食品産業技術総合研究機構(NARO)に帰属します。
+3. 利用者は、本ソフトウェアを商用以外の目的で改変できるものとします。
+4. 改変したソフトウェアは Web サイト等、公衆が視認できる媒体にて公開するものとします。
+5. 改変したソフトウェアの改変部分に関しては、改変した利用者がその該当部分の著作権を保持します。該当箇所が分かるよう、ソースコードにその旨を記載することとします。
+6. IonBreedersの販売、貸与、ライセンスの再利用、事業目的などへの利用はできません。商業利用のためには商業利用の許可が必要です。
+7. NAROは、IonBreedersのダウンロードおよび使用によって直接的または間接的に引き起こされた、または引き起こされたと考えられるいかなる損害または損失についても責任を負いません。
+8. IonBreedersは変更または事前通知なしに配布が取り消される可能性があります。IonBreedersを使用して得られた結果が学術誌等に使用されている場合は、IonBreedersの論文を引用してください。
+
+
+（C）2019年 国立研究開発法人農業・食品産業技術総合研究機構(NARO)が著作権を有しています
+
+# こちらを引用してください
+Ogiso-Tanaka E, Yabe S and Tanaka T (2019)
+
+**IonBreeders: semi-automated bioinformatics plugins toward genomics-assisted breeding.**
+
