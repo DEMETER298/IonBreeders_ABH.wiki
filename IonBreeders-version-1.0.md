@@ -1,4 +1,3 @@
-# IonBreeders version 1.0
 IonTorrentのTorrentSuite上で動作するジェノタイピングとゲノム選抜のためのプラグインです。
 
 # 1. インストールの仕方
