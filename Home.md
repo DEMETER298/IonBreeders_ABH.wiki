@@ -88,31 +88,33 @@ Breeding Science (in submitted)
 
 (2) VariantCallerプラグインの実行が完了したら、解析結果に表示されるシリアル番号を記録してください.
 
-　　　　　![5](https://user-images.githubusercontent.com/40309394/54862394-660eaf80-4d7d-11e9-837d-cdcaae078024.png)
+　　　　<img src="https://user-images.githubusercontent.com/40309394/65664999-7af23580-e075-11e9-8291-867d46cb7f4f.png" width="350">  
  
 (3)  Torrentブラウザの上部にある`Select Plugins To Run` ボタンをクリックしてください。
 
-　　　　![6](https://user-images.githubusercontent.com/40309394/54862396-68710980-4d7d-11e9-8b1c-60a429933818.png)
+　　　　<img src="https://user-images.githubusercontent.com/40309394/54862396-68710980-4d7d-11e9-8b1c-60a429933818.png" width="450">  
 
 (4) プラグインのリストから `IonBreeders_ABH`を選んでクリックしてください。
 
-![image](https://user-images.githubusercontent.com/40309394/54862504-6f991700-4d7f-11e9-9eb3-f1562a19bcc6.png)
 
-(5) 解析画面から以下の項目を設定してください
+(5) プラグインの右上にある言語選択で**`Japanese`**を選び日本語表示にし、解析画面から以下の項目を設定してください
 
-`Samples`:VariantCaller(シリアル番号により指定した結果)で解析したサンプル名とバーコード名が表示されます。
+![ABH_screen](https://user-images.githubusercontent.com/40309394/65666640-091beb00-e079-11e9-9008-fc4b911c7389.png)  
+入力した親の遺伝子型のファイルサイズが大きい場合エラーが出る場合があります(約2Mb以上)。その時は、染色体を指定を指定して、解析対象となる領域を減らしてください。
+  
+`サンプル`:VariantCaller(シリアル番号により指定した結果)で解析したサンプル名とバーコード名が表示されます。
 
-`Selected`: 遺伝子型を出力したいサンプルをSamplesから選び`add sample`ボタンをクリックすることで指定します。
+`選択済`: 遺伝子型を出力したいサンプルをSamplesから選び`add sample`ボタンをクリックすることで指定します。
 
 `VariantCaller ID`: 遺伝子型を出力したいVariantCallerプラグインによる多型解析結果のシリアル番号を入力します。シリアル番号については(2)を参照のこと。
 
-`No parent genotype available`: 両親の遺伝子型の情報が無い場合や、参照配列との比較を目的とする場合に指定することで、参照配列を元に遺伝子型を出力します。
+`親のジェノタイプ入力なし`: 両親の遺伝子型の情報が無い場合や、参照配列との比較を目的とする場合に指定することで、参照配列を元に遺伝子型を出力します。
 
-`Select father genotype file`: 父親の遺伝子型ファイルを指定します。
+`Select parent 1 (A) genotype file (csv)`: 交配親P1の遺伝子型ファイルを指定します。P1型をAとして出力します。
 
-`Select mother genotype file`: 母親の遺伝子型ファイルを指定します。
+`Select parent 2 (B) genotype file (csv)`: 交配親P2の遺伝子型ファイルを指定します。P2型をBとして出力します。
 
-`Output file name prefix`: 出力するファイルの名前を指定します。
+`出力ファイルの先頭に文字列を付加`: 出力するファイルの名前を指定します。
 
 
 
