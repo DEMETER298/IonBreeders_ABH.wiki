@@ -141,10 +141,9 @@ Breeding Science (in submitted)
 
 
 
-
-* 参照配列を元にした出力
+#### 6-2 参照ゲノム配列を元に遺伝子型を変換する場合、以下のような出力となります。 
  
-![8](https://user-images.githubusercontent.com/40309394/54862569-36ad7200-4d80-11e9-9937-86d75bb0e417.png)
+![output_abh_NoParent](https://user-images.githubusercontent.com/40309394/65672964-e5f73880-e084-11e9-9fb7-0a82e208c1ac.png)
 
 `list of barcode/sample used` : バーコードとサンプル名の対応(Excelで開くことができます）
 
@@ -152,15 +151,22 @@ Breeding Science (in submitted)
 
 `ABH (markers in columns/samples in rows)`: マーカー名が列、サンプル名が行のcsvファイルを出力します。(Excelで開くことができます）
 
-![image](https://user-images.githubusercontent.com/40309394/54862581-580e5e00-4d80-11e9-9360-fbd3faac9610.png)
+![noParent_output](https://user-images.githubusercontent.com/40309394/65673657-2c996280-e086-11e9-9beb-b1a4245c6262.png)
 
 遺伝子型が参照配列と同じでホモ型 (Absent), ホモ多型(Homozygous), ヘテロ型(Heterozygous), and 欠失 (Nocall)として出力されます。
 
-多数の同じサイトに複数の多型が存在する場合 一つ目の多型型のホモ型である場合：Homozygous_1、二つ目の多型型のホモ型である場合： Homozygous_2. 多型１と多型２のヘテロ型である場合：Mixed_1_2　として表示されます。
-＊本当に複数の多型が存在している場合だけでなく、多型の判定が難しいサイトでよく見られるため、多型の判断が難しいサイトについてはIGVによる目視チェックをおすすめします。
+＊同じ位置に複数の多型が検出されることがありますが、偽のMNPは多型の判定が難しいサイトでよく見られるため、多型の判断が難しいサイトについてはIGVによる目視チェックをおすすめします。  
 
-NoCall_0 はそのサイトにリードがマップされていないことを示しています。
+以下のような場合、一つのマーカーに統一されます。
+* Hotspot site (マーカー名と物理位置は違うが、多型サイトは同じ場合)  
+Chr01 3405219 Chr01_3405219_AT_AA  
+Chr01 3405220 Chr01_3405220_T_A  
 
+* ABHプラグインの出力では、1箇所の多型サイトに集約されマーカー名はマージされた名前となります。
+Chr01 3405220	  Chr01_3405219_AT_AA_Chr01_3405220_T_A  
+
+**欠測値**
+NoCall_0 はそのサイトにリードがマップされていないことを示しています。  
 NoCall_X はX本のリードがマップされていますが、多型が検出されていないことを示しています。多型検出のパラメーターで多型検出に必要なリード数を10とした場合。10未満のリード数では多型は検出されません。また多型検出が難しい場合（ホモポリマーなど）はリード数が十分あってもNoCallになる場合があります。
  
 
