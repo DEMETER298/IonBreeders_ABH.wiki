@@ -72,6 +72,13 @@ VariantCallerプラグインで指定するHotspotファイルは、染色体も
 VariantCallerプラグインで指定したHospotファイルの例 (Hotspot.vcf)
 
 
+ #### Example:  
+![Github_parentalgenotype_hotspot](https://user-images.githubusercontent.com/40309394/65664271-f5ba5100-e073-11e9-990c-d37ff6cd4e1d.png)  
+These files are the data used in the following paper:  
+
+Targeted sequencing of polymorphic sites and construction of genetic linkage map using AmpliSeq technology.  
+Eri Ogiso-Tanaka, Fumio Taguchi-Shiobara, Akito Kaga, Makita Hajika and Masao Ishimoto.  
+Breeding Science (in submitted)  
 
 
 
