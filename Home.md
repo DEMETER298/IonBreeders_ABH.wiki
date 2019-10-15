@@ -121,23 +121,24 @@ Breeding Science (in submitted)
 (6) 出力ファイルの内容
 実行が完了すると、以下の項目が画面に出力されます。
 
-* ABH形式による出力
+#### 6-1 両親の遺伝子型を入力した場合には以下のように出力されます
 
-![7](https://user-images.githubusercontent.com/40309394/54862520-a8d18700-4d7f-11e9-877e-2e395f9d8e12.png)
+![ABHoutput_withParent](https://user-images.githubusercontent.com/40309394/65670039-8d716c80-e07f-11e9-98f1-6e9516a6d3c7.png)
 
 `list of barcode/sample used` : バーコードとサンプル名の対応(Excelで開くことができます）
 
-`ABH (markers in rows/samples in columns)`: マーカー名が行、サンプル名が列のcsvファイルを出力します。(Excelで開くことができます）
+`list of markers with region names:` マーカー名とアンプリコン名(VariantCallerによる多型解析でアンプリコンのターゲットを.bedで指定した場合のみ表示されます)の対応表。アンプリコンのターゲットが指定されていない場合、アンプリコン名はN/Aとなります。
 
-`ABH (markers in columns/samples in rows)`: マーカー名が列、サンプル名が行のcsvファイルを出力します。(Excelで開くことができます）
+`ABH (markers in rows/samples in columns)`: マーカー名が行、サンプル名が列のcsvファイルを出力します。(Excelで開くことができます）  
+<img src="https://user-images.githubusercontent.com/40309394/65671363-11c4ef00-e082-11e9-81e8-bea799be892d.png" width="800">  
+
+`ABH (marker in column/sample in row)`: マーカー名が列、サンプル名が行のcsvファイルを出力します。(Excelで開くことができます）  
+<img src="https://user-images.githubusercontent.com/40309394/65672687-67020000-e084-11e9-9f2c-c3b12583ac59.png" width="800">  
  
-![image](https://user-images.githubusercontent.com/40309394/54862533-e9c99b80-4d7f-11e9-926e-8f196be97898.png)
+`ABH (R/qtl)`: R/qtlの入力形式のcsvファイルを出力します。 サンプル名は元のサンプル名の固有の数値部分のみで出力されます。  
+<img src="https://user-images.githubusercontent.com/40309394/65671484-4d5fb900-e082-11e9-9b82-8caf8e2905c5.png" width="650">   
 
-`ABH (R/qtl)`: R/qtlの入力形式のcsvファイルを出力します。 (両親の遺伝子型情報が与えられた場合のABH出力時のみ出力されます)
 
-![image](https://user-images.githubusercontent.com/40309394/54862544-082f9700-4d80-11e9-9b20-6c7026f80093.png)
-
-サンプル名は元のサンプル名の固有の数値部分のみで出力されます。　
 
 
 
