@@ -4,9 +4,12 @@ IonTorrentのTorrentSuite上で動作するジェノタイピングとゲノム�
 
 ## プラグインのダウンロード
  
-IonBreedersは3つのプラグインからできています。このプラグインは圧縮ファイル(zip形式)で、Githubの最新のCodeページからダウンロードすることができます。
+ABHプラグインは圧縮ファイル(zip形式)で、Githubの最新のCodeページからダウンロードすることができます。  
+インストールに必要なファイルは、IonBreeders_ABH.zipです。  
 
-ダンロードに必要なファイル名それぞれ、IonBreeders_ABH.zip、 IonBreeders_Imputation.zip、 IonBreeders_GenomicSelection.zipの３つです。
+1. このページの右上にある **`Clone or download`** をクリックして、 **`Download ZIP`** を選択することで、自分のPCにzipアーカイブをダウンロードすることができます。
+<kbd><img src="https://user-images.githubusercontent.com/40309394/66794248-b7f66d00-ef3b-11e9-9fee-8f30137739be.png"/></kbd>
+2. ダウンロードしたIonBreeders_ABH-master.zipファイルを解凍することで、IonBreeders_ABH-masterというフォルダができます。
 
 
 ## インストール
@@ -24,7 +27,7 @@ Torrentブラウザからプラグインを自動でインストールするス�
 
 ![2](https://user-images.githubusercontent.com/40309394/54819228-8fc4c980-4cde-11e9-92ba-1d4b64e70e64.png) 
 
-3.	 **`Install or Upgrade Plugin`** タブ内のSelect Fileをクリックしてダウンロードしたzipファイルを指定し **`Upload and Install`**をクリックしてください。
+3.	 **`Install or Upgrade Plugin`** タブ内のSelect FileをクリックしてダウンロードしたIonBreeders_ABH-masterフォルダ内にあるIonBreeders_ABH.zipファイルを指定し **`Upload and Install`**をクリックしてください。
  
 ![3](https://user-images.githubusercontent.com/40309394/54819317-e29e8100-4cde-11e9-91a8-3873b1263a93.png)
 
