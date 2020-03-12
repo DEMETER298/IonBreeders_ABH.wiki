@@ -7,9 +7,11 @@ ABHプラグインは、IonTorrentのTorrentSuite上で動作するジェノタ�
 ABHプラグインは圧縮ファイル(zip形式)で、Githubの最新のCodeページからダウンロードすることができます。  
 インストールに必要なファイルは、IonBreeders_ABH.zipです。  
 
-1. [ABHプラグイン](https://github.com/DEMETER298/IonBreeders_ABH)のページの右上にある **`Clone or download`** をクリックして、 **`Download ZIP`** を選択することで、自分のPCにzipアーカイブをダウンロードすることができます。
-<kbd><img src="https://user-images.githubusercontent.com/40309394/66794248-b7f66d00-ef3b-11e9-9fee-8f30137739be.png"/></kbd>
-2. ダウンロードしたIonBreeders_ABH-master.zipファイルを解凍することで、IonBreeders_ABH-masterというフォルダができます。
+1. **`IonBreeders_ABH.zip`** をクリックすると**`View raw`**と下部に表示されます。
+
+2. **`View raw`**をクリックすると、自分のPCにzipファイルをダウンロードすることができます。
+
+2. ダウンロードしたIonBreeders_ABH-master.zipファイルは解凍しないでインストール作業に進んでください。
 
 
 ## インストール
