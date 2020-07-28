@@ -181,7 +181,7 @@ Version 1.01
 # 問い合わせ先
 小木曽映里　博士(理学)  
 
-demeter@affrc.go.jp 
+demeter(at)gmail.com
 
 305-8518 茨城県つくば市観音台2-1-2 
 
